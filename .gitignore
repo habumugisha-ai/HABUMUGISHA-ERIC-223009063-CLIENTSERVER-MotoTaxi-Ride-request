@@ -1,0 +1,15 @@
+# Secret environment file
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Local database
+db.sqlite3
+
+# Virtual environments
+venv/
+.venv/
+env/
+motorcycle_taxi/

@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Motorcycle Taxi System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 15px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0f172a;
+        }
+
+        .description {
+            text-align: center;
+            color: #64748b;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 13px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            background: #1d4ed8;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .register-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .error-message {
+            color: #dc2626;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 22px 10px;
+            margin-top: auto;
+        }
+
+        footer p {
+            margin: 7px;
+        }
+
+        footer strong {
+            color: #60a5fa;
+        }
+
+        footer hr {
+            width: 60%;
+            border: 0;
+            border-top: 1px solid #475569;
+            margin: 15px auto;
+        }
+
+        .copyright {
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Motorcycle Taxi System</h1>
+    <p>Welcome back! Please log in to continue.</p>
+</header>
+
+<main>
+
+    <div class="login-container">
+
+        <h2>Login to Your Account</h2>
+
+        <p class="description">
+            Enter your username and password.
+        </p>
+
+        {% if form.errors %}
+            <p class="error-message">
+                Invalid username or password. Please try again.
+            </p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="login-button">
+                Login
+            </button>
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="{% url 'register' %}">Register here</a>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <p><strong>Motorcycle Taxi Ride Requests System</strong></p>
+
+    <p>Academic Project | University of Rwanda</p>
+
+    <hr>
+
+    <p>
+        Developed by <strong>HABUMUGISHA ERIC</strong>
+    </p>
+
+    <p>
+        Registration Number: <strong>223009063</strong>
+    </p>
+
+    <p class="copyright">
+        &copy; 2026 All Rights Reserved
+    </p>
+
+</footer>
+
+</body>
+</html>

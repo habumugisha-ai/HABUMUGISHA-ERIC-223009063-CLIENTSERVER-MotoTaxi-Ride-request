@@ -1,0 +1,1004 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rider Dashboard | Motorcycle Taxi System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #263238;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(120deg, #102a43, #176b87);
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-buttons a {
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-button {
+            background: #0d9488;
+        }
+
+        .logout-button {
+            background: #e05252;
+        }
+
+        .header-buttons a:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            width: 88%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        /* WELCOME SECTION */
+        .welcome {
+            background: linear-gradient(120deg, #ffffff, #e0f2fe);
+            padding: 32px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            border-left: 6px solid #0d9488;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            color: #102a43;
+            margin-bottom: 15px;
+        }
+
+        .welcome p {
+            font-size: 16px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        /* REQUEST RIDE SECTION */
+        .request-section {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            margin-bottom: 38px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .request-section:hover {
+            box-shadow: 0 7px 20px rgba(0,0,0,0.09);
+        }
+
+        .request-info {
+            flex: 1;
+            min-width: 230px;
+        }
+
+        .request-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .request-section h2 {
+            color: #102a43;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .request-section p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .request-button {
+            display: inline-block;
+            background: #0d9488;
+            color: white;
+            text-decoration: none;
+            padding: 16px 28px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .request-button:hover {
+            background: #08776e;
+            transform: translateY(-2px);
+        }
+
+        /* SECTION HEADING */
+        .section-heading {
+            margin-bottom: 24px;
+        }
+
+        .section-heading h2 {
+            font-size: 26px;
+            color: #102a43;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* RIDE CARD GRID */
+        .ride-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        /* INDIVIDUAL RIDE CARD */
+        .ride-card {
+            background: #ffffff;
+            border: 1px solid #dbe4ec;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(16, 42, 67, 0.08);
+            transition: all 0.3s ease;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ride-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(16, 42, 67, 0.15);
+        }
+
+        /* CARD HEADER */
+        .ride-card-header {
+            background: linear-gradient(120deg, #102a43, #176b87);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ride-card-header h3 {
+            font-size: 19px;
+            color: white;
+        }
+
+        .ride-card-icon {
+            font-size: 27px;
+        }
+
+        /* CARD BODY */
+        .ride-details {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .ride-info {
+            background: #f1f8fb;
+            border: 1px solid #e0edf3;
+            border-radius: 9px;
+            padding: 13px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .info-icon {
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .ride-info strong {
+            color: #102a43;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: bold;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            color: #263238;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* STATUS AREA */
+        .ride-status-section {
+            border-top: 1px solid #e2e8f0;
+            margin-top: 10px;
+            padding-top: 17px;
+        }
+
+        .status-heading {
+            color: #102a43;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 4px 0 12px;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .accepted {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .other {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-description {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* DRIVER INFORMATION */
+        .driver-info {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 13px;
+            border-radius: 9px;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        .driver-info strong {
+            color: #1d4ed8;
+        }
+
+        /* FARE SECTION */
+        .fare-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 18px;
+        }
+
+        .fare-box h3 {
+            color: #166534;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .fare-amount {
+            color: #15803d;
+            font-size: 27px;
+            font-weight: bold;
+            margin: 14px 0;
+        }
+
+        .fare-box p {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 9px;
+        }
+
+        /* FARE BUTTONS */
+        .decision-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 17px;
+        }
+
+        .decision-buttons form {
+            flex: 1;
+            min-width: 110px;
+        }
+
+        .accept-button,
+        .decline-button {
+            width: 100%;
+            padding: 13px 12px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .accept-button {
+            background: #16a34a;
+        }
+
+        .decline-button {
+            background: #dc3545;
+        }
+
+        .accept-button:hover {
+            background: #15803d;
+        }
+
+        .decline-button:hover {
+            background: #b91c1c;
+        }
+
+        /* PAYMENT SECTION */
+        .payment-button {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            background: #0d9488;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .payment-button:hover {
+            background: #08776e;
+            color: white;
+        }
+
+        .payment-pending {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .payment-completed {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .payment-pending p,
+        .payment-completed p {
+            margin-top: 8px;
+        }
+
+        /* DJANGO MESSAGES */
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid #16a34a;
+        }
+
+        /* EMPTY RIDE HISTORY */
+        .empty {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            grid-column: 1 / -1;
+        }
+
+        .empty h3 {
+            color: #102a43;
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            margin-bottom: 12px;
+            color: #64748b;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #102a43;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin: 9px 0;
+        }
+
+        footer hr {
+            border: 0;
+            border-top: 1px solid #64748b;
+            margin: 18px auto;
+            max-width: 450px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 850px) {
+            .ride-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 20px 5%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-buttons {
+                width: 100%;
+            }
+
+            .header-buttons a {
+                text-align: center;
+                flex: 1;
+            }
+
+            .container {
+                width: 92%;
+                margin: 22px auto;
+            }
+
+            .welcome {
+                padding: 23px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .request-section {
+                padding: 23px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .request-section h2 {
+                font-size: 21px;
+            }
+
+            .request-button {
+                width: 100%;
+            }
+
+            .section-heading h2 {
+                font-size: 22px;
+            }
+
+            .ride-details {
+                padding: 17px;
+            }
+
+            .decision-buttons {
+                flex-direction: column;
+            }
+
+            .decision-buttons form {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <h2>🏍 Motorcycle Taxi System</h2>
+
+    <div class="header-buttons">
+
+        <a href="{% url 'home' %}" class="back-button">
+            ← Back to Home
+        </a>
+
+        <a href="{% url 'logout' %}" class="logout-button">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome">
+
+        <h1>Welcome, {{ request.user.username }}! 👋</h1>
+
+        <p>You are logged in as a Rider.</p>
+
+        <p>
+            Manage your journeys and check your ride updates here.
+        </p>
+
+    </section>
+
+    <!-- REQUEST A RIDE SECTION -->
+    <section class="request-section">
+
+        <div class="request-info">
+
+            <div class="request-icon">🏍️</div>
+
+            <h2>Book Your Motorcycle Taxi</h2>
+
+            <p>
+                Ready to travel? Request a driver for your journey.
+                Enter your pickup location and destination to get started.
+            </p>
+
+        </div>
+
+        <a class="request-button" href="{% url 'request_ride' %}">
+            + Request a Ride
+        </a>
+
+    </section>
+
+    <!-- DJANGO MESSAGES -->
+    {% for message in messages %}
+
+        <div class="message">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+    <!-- RIDE NOTIFICATIONS -->
+    <section>
+
+        <div class="section-heading">
+
+            <h2>📋 My Ride Notifications</h2>
+
+            <p>
+                Check your ride requests, driver information,
+                and proposed fares below.
+            </p>
+
+        </div>
+
+        <!-- RIDE CARD GRID -->
+        <div class="ride-list">
+
+            {% for ride in rider_rides %}
+
+                <!-- INDIVIDUAL RIDE CARD -->
+                <div class="ride-card">
+
+                    <!-- CARD HEADER -->
+                    <div class="ride-card-header">
+
+                        <h3>Ride Request #{{ ride.id }}</h3>
+
+                        <span class="ride-card-icon">🏍️</span>
+
+                    </div>
+
+                    <!-- CARD DETAILS -->
+                    <div class="ride-details">
+
+                        <!-- PICKUP LOCATION -->
+                        <div class="ride-info">
+
+                            <span class="info-icon">📍</span>
+
+                            <div>
+                                <span class="info-label">Pickup Location</span>
+
+                                <span class="info-value">
+                                    {{ ride.pickup_location }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- DESTINATION -->
+                        <div class="ride-info">
+
+                            <span class="info-icon">🎯</span>
+
+                            <div>
+                                <span class="info-label">Destination</span>
+
+                                <span class="info-value">
+                                    {{ ride.destination }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- REQUESTED DATE -->
+                        <div class="ride-info">
+
+                            <span class="info-icon">🕒</span>
+
+                            <div>
+                                <span class="info-label">Requested At</span>
+
+                                <span class="info-value">
+                                    {{ ride.requested_at|date:"d M Y, H:i" }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- RIDE STATUS -->
+                        <div class="ride-status-section">
+
+                            {% if ride.status == 'PENDING' %}
+
+                                <p class="status-heading">Ride Status</p>
+
+                                <span class="status pending">PENDING</span>
+
+                                <p class="status-description">
+                                    Your request has been sent.
+                                    Please wait for a driver.
+                                </p>
+
+                            {% elif ride.status == 'ACCEPTED' %}
+
+                                <p class="status-heading">Driver Status</p>
+
+                                <span class="status accepted">
+                                    DRIVER ACCEPTED
+                                </span>
+
+                                {% if ride.driver %}
+
+                                    <div class="driver-info">
+                                        <strong>👤 Driver:</strong>
+                                        {{ ride.driver.username }}
+                                    </div>
+
+                                {% endif %}
+
+                            {% elif ride.status == 'REJECTED' %}
+
+                                <p class="status-heading">Ride Status</p>
+
+                                <span class="status rejected">REJECTED</span>
+
+                                <p class="status-description">
+                                    The driver rejected your request.
+                                </p>
+
+                            {% elif ride.status == 'CANCELLED' %}
+
+                                <p class="status-heading">Ride Status</p>
+
+                                <span class="status rejected">CANCELLED</span>
+
+                                <p class="status-description">
+                                    This ride request has been cancelled.
+                                </p>
+
+                            {% else %}
+
+                                <p class="status-heading">Ride Status</p>
+
+                                <span class="status other">
+                                    {{ ride.get_status_display }}
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <!-- PROPOSED FARE INFORMATION -->
+
+                        {% if ride.fare_status == 'WAITING' %}
+
+                            <div class="fare-box">
+
+                                <h3>💰 Driver's Proposed Fare</h3>
+
+                                <p class="fare-amount">
+                                    {{ ride.proposed_fare|floatformat:0 }} RWF
+                                </p>
+
+                                <p>
+                                    Your driver has proposed this amount
+                                    for your journey.
+                                </p>
+
+                                <p>
+                                    <strong>Decision:</strong>
+                                    Waiting for your response.
+                                </p>
+
+                                <!-- ACCEPT AND DECLINE BUTTONS -->
+                                <div class="decision-buttons">
+
+                                    <form method="POST"
+                                          action="{% url 'accept_fare' ride.id %}">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="accept-button"
+                                                onclick="return confirm('Do you agree to pay this fare?');">
+                                            ✓ Accept Fare
+                                        </button>
+
+                                    </form>
+
+                                    <form method="POST"
+                                          action="{% url 'decline_fare' ride.id %}">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="decline-button"
+                                                onclick="return confirm('Are you sure you want to decline this fare?');">
+                                            ✕ Decline Fare
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        {% elif ride.fare_status == 'ACCEPTED' %}
+
+                            <!-- FARE CONFIRMATION AND PAYMENT -->
+                            <div class="fare-box">
+
+                                <h3>✓ Fare Confirmation</h3>
+
+                                <p class="fare-amount">
+                                    {{ ride.proposed_fare|floatformat:0 }} RWF
+                                </p>
+
+                                <span class="status accepted">
+                                    FARE ACCEPTED
+                                </span>
+
+                                <p>
+                                    You have agreed to pay this amount.
+                                </p>
+
+                                <!-- PAYMENT INFORMATION -->
+                                <div class="ride-status-section">
+
+                                    <h3>Payment Information</h3>
+
+                                    {% if ride.payment %}
+
+                                        {% if ride.payment.payment_status == 'COMPLETED' %}
+
+                                            <div class="payment-completed">
+
+                                                <strong>✓ Payment Completed</strong>
+
+                                                <p>
+                                                    Amount:
+                                                    {{ ride.payment.amount|floatformat:0 }} RWF
+                                                </p>
+
+                                                <p>
+                                                    Method:
+                                                    {{ ride.payment.get_payment_method_display }}
+                                                </p>
+
+                                                <p>
+                                                    Your payment has been recorded successfully.
+                                                </p>
+
+                                            </div>
+
+                                        {% elif ride.payment.payment_status == 'FAILED' %}
+
+                                            <div class="payment-pending">
+
+                                                <strong>Payment Failed</strong>
+
+                                                <p>
+                                                    Please try submitting your payment details again.
+                                                </p>
+
+                                            </div>
+
+                                            <a href="{% url 'make_payment' ride.id %}"
+                                               class="payment-button">
+                                                Try Payment Again
+                                            </a>
+
+                                        {% else %}
+
+                                            <div class="payment-pending">
+
+                                                <strong>Payment Pending</strong>
+
+                                                <p>
+                                                    Amount:
+                                                    {{ ride.payment.amount|floatformat:0 }} RWF
+                                                </p>
+
+                                                <p>
+                                                    Method:
+                                                    {{ ride.payment.get_payment_method_display }}
+                                                </p>
+
+                                                <p>
+                                                    Your payment details have been recorded.
+                                                </p>
+
+                                            </div>
+
+                                            <a href="{% url 'make_payment' ride.id %}"
+                                               class="payment-button">
+                                                Update Payment Method
+                                            </a>
+
+                                        {% endif %}
+
+                                    {% else %}
+
+                                        <p>
+                                            Please select your preferred payment method
+                                            to continue.
+                                        </p>
+
+                                        <a href="{% url 'make_payment' ride.id %}"
+                                           class="payment-button">
+                                            💳 Make Payment
+                                        </a>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        {% elif ride.fare_status == 'DECLINED' %}
+
+                            <div class="fare-box">
+
+                                <h3>Fare Decision</h3>
+
+                                <span class="status rejected">
+                                    FARE DECLINED
+                                </span>
+
+                                <p>
+                                    You declined the driver's proposed fare.
+                                </p>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty">
+
+                    <h3>🚕 No Ride Requests Yet</h3>
+
+                    <p>
+                        You have not requested any rides yet.
+                    </p>
+
+                    <p>
+                        Click Request a Ride to get started.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        <strong>Motorcycle Taxi Ride Requests System</strong>
+    </p>
+
+    <p>Academic Project | University of Rwanda</p>
+
+    <hr>
+
+    <p>
+        Developed by <strong>HABUMUGISHA ERIC</strong>
+    </p>
+
+    <p>
+        Registration Number: <strong>223009063</strong>
+    </p>
+
+    <p>&copy; 2026 All Rights Reserved</p>
+
+</footer>
+
+</body>
+</html>

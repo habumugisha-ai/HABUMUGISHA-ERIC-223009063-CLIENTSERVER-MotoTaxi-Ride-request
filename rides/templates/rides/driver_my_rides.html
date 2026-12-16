@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Assigned Rides</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #172b4d;
+            margin: 0;
+        }
+
+        .back-button {
+            background: #172b4d;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .ride-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .ride-card h3 {
+            color: #172b4d;
+            margin-top: 0;
+        }
+
+        .ride-info {
+            line-height: 1.9;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            background: #e8eef8;
+            color: #172b4d;
+        }
+
+        .accepted {
+            background: #fff0c2;
+            color: #8a6100;
+        }
+
+        .in-progress {
+            background: #dceeff;
+            color: #075a9c;
+        }
+
+        .completed {
+            background: #d9f5e2;
+            color: #176b35;
+        }
+
+        .payment-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f4f6f9;
+            border-radius: 8px;
+        }
+
+        .payment-section h4 {
+            color: #172b4d;
+            margin-top: 0;
+        }
+
+        .payment-pending {
+            color: #946200;
+            font-weight: bold;
+        }
+
+        .payment-completed {
+            color: #176b35;
+            font-weight: bold;
+        }
+
+        button {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .start-button {
+            background: #087e4b;
+        }
+
+        .complete-button {
+            background: #1769aa;
+        }
+
+        .payment-button {
+            background: #087e4b;
+        }
+
+        .empty {
+            background: white;
+            text-align: center;
+            padding: 35px;
+            border-radius: 10px;
+        }
+
+        .message {
+            padding: 12px;
+            background: #e0f4e6;
+            color: #176b35;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>My Assigned Rides</h1>
+
+        <a href="{% url 'driver_dashboard' %}" class="back-button">
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% for ride in rides %}
+
+        <div class="ride-card">
+
+            <h3>Ride #{{ ride.id }}</h3>
+
+            <div class="ride-info">
+                <strong>Rider:</strong> {{ ride.rider.username }}<br>
+
+                <strong>Pickup Location:</strong>
+                {{ ride.pickup_location }}<br>
+
+                <strong>Destination:</strong>
+                {{ ride.destination }}<br>
+
+                <strong>Proposed Fare:</strong>
+                {% if ride.proposed_fare %}
+                    {{ ride.proposed_fare }} RWF
+                {% else %}
+                    Not specified
+                {% endif %}
+                <br>
+
+                <strong>Ride Status:</strong>
+
+                <span class="status
+                    {% if ride.status == 'ACCEPTED' %}accepted
+                    {% elif ride.status == 'IN_PROGRESS' %}in-progress
+                    {% elif ride.status == 'COMPLETED' %}completed
+                    {% endif %}">
+                    {{ ride.get_status_display }}
+                </span>
+            </div>
+
+            {% if ride.status == 'ACCEPTED' %}
+
+                <form method="POST"
+                      action="{% url 'start_ride' ride.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="start-button">
+                        Start Ride
+                    </button>
+                </form>
+
+            {% elif ride.status == 'IN_PROGRESS' %}
+
+                <form method="POST"
+                      action="{% url 'complete_ride' ride.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="complete-button">
+                        Complete Ride
+                    </button>
+                </form>
+
+            {% elif ride.status == 'COMPLETED' %}
+
+                <p><strong>This ride has been completed successfully.</strong></p>
+
+            {% endif %}
+
+            <div class="payment-section">
+
+                <h4>Payment Information</h4>
+
+                {% if ride.payment %}
+
+                    <strong>Amount:</strong>
+                    {{ ride.payment.amount }} RWF<br>
+
+                    <strong>Payment Method:</strong>
+                    {{ ride.payment.get_payment_method_display }}<br>
+
+                    <strong>Payment Status:</strong>
+
+                    {% if ride.payment.payment_status == 'COMPLETED' %}
+                        <span class="payment-completed">
+                            Payment Completed
+                        </span>
+                    {% else %}
+                        <span class="payment-pending">
+                            Payment Pending
+                        </span>
+                    {% endif %}
+
+                    {% if ride.payment.payment_status == 'PENDING' %}
+
+                        <form method="POST"
+                              action="{% url 'confirm_payment' ride.id %}">
+                            {% csrf_token %}
+
+                            <button type="submit" class="payment-button">
+                                Confirm Payment Received
+                            </button>
+                        </form>
+
+                        <p>
+                            <small>
+                                Only confirm after you have actually received
+                                or verified the payment. This project uses
+                                manual confirmation and does not transfer money.
+                            </small>
+                        </p>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <p>No payment information submitted by the rider yet.</p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty">
+            <h3>No Assigned Rides Yet</h3>
+            <p>Rides accepted by you will appear here.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+<footer>
+    <p>Motorcycle Taxi Ride Requests System</p>
+    <p>Academic Project | University of Rwanda</p>
+    <p>Developed by HABUMUGISHA ERIC</p>
+    <p>Registration Number: 223009063</p>
+    <p>© 2026 All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
